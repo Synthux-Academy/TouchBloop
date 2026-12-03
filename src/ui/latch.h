@@ -32,6 +32,11 @@ public:
     void note_on(const uint8_t num)
     { 
         _note_on.set(num);
+        
+        if (!_note_hold.test(num)) {
+            if (_on_note_on) _on_note_on(num);
+            _note_hold.set(num);
+        }
 
         if (_note_on != _note_hold) {
             for (uint8_t note = 0; note < note_count; note ++) {
@@ -40,11 +45,6 @@ public:
                     _note_hold.reset(note);
                 }
             }
-        }
-
-        if (!_note_hold.test(num)) {
-            if (_on_note_on) _on_note_on(num);
-            _note_hold.set(num);
         }
     }
 
